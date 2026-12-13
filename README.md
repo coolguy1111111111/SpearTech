@@ -6,7 +6,7 @@ The repository is intentionally small and review-friendly: the behavior is split
 
 ## Modules
 
-Spear Swap, Spear Cooldown, Spear Velocity, the range preview and the HUD work in multiplayer. Lunge Boost, Spear Reach and One Shot only work in singleplayer. Only use this where the server allows it.
+Spear Swap, Spear Cooldown, Spear Velocity, the Lunge Boost, Spear Reach, the range preview and the HUD work in multiplayer, though the server may limit reach and movement. One Shot only works in singleplayer. Only use this where the server allows it.
 
 | Module | Purpose |
 | --- | --- |
@@ -33,7 +33,7 @@ src/main/java/babou/speartech/
 The two Mixins are deliberately small:
 
 - `PlayerMixin` forwards `entityInteractionRange()` to `SpearReach`.
-- `LivingEntityMixin` forwards attack damage to `OneShot` and completed piercing attacks to `LungeBoost`.
+- `LivingEntityMixin` forwards attack damage to `OneShot`.
 
 ## Build
 

@@ -1,6 +1,5 @@
 package babou.speartech.modules;
 
-import babou.speartech.util.WorldGuard;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -36,7 +35,7 @@ public final class SpearReach extends SpearModule {
     }
 
     public double modifyRange(Player player, double originalRange) {
-        if (!isActive() || !WorldGuard.isOwnedPlayer(player)) {
+        if (!isActive() || mc.player == null || !player.getUUID().equals(mc.player.getUUID())) {
             return originalRange;
         }
 

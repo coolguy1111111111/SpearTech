@@ -1,19 +1,21 @@
 package babou.speartech.modules;
 
-import babou.speartech.util.WorldGuard;
+import meteordevelopment.meteorclient.events.entity.player.DoAttackEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.utils.Utils;
+import meteordevelopment.orbit.EventHandler;
+import meteordevelopment.orbit.EventPriority;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Adds a configurable movement impulse after Minecraft completes a spear
- * piercing attack. The call originates from LivingEntityMixin.
+ * Adds a configurable movement impulse on a spear
+ * attack with a charged spear.
  */
 public final class LungeBoost extends SpearModule {
     private final SettingGroup general = settings.getDefaultGroup();
@@ -57,22 +59,25 @@ public final class LungeBoost extends SpearModule {
         super("lunge-boost", "Adds configurable extra impulse after a Lunge spear attack.");
     }
 
-    public void apply(Player player) {
-        if (!isActive() || !WorldGuard.isOwnedPlayer(player)) return;
-        if (player.level().isClientSide()) return;
-        if (!player.getMainHandItem().is(ItemTags.SPEARS)) return;
+    // Runs on the client, so it also works on remote servers. Lowest priority lets
+    // Spear Swap and Spear Cooldown act on the attack first.
+    @EventHandler(priority = EventPriority.LOWEST)
+    private void onAttack(DoAttackEvent event) {
+        if (!canRun() || event.isCancelled()) return;
 
-        int lungeLevel = Utils.getEnchantmentLevel(player.getMainHandItem(), Enchantments.LUNGE);
+        ItemStack stack = mc.player.getMainHandItem();
+        if (!stack.is(ItemTags.SPEARS)) return;
+        if (mc.player.getAttackStrengthScale(0.0f) < 0.99f) return;
+
+        int lungeLevel = Utils.getEnchantmentLevel(stack, Enchantments.LUNGE);
         if (requireLunge.get() && lungeLevel <= 0) return;
 
         double levelScale = scaleByLevel.get() && lungeLevel > 0 ? lungeLevel : 1.0;
-        Vec3 horizontalDirection = horizontalDirection(player.getLookAngle());
-
-        Vec3 impulse = horizontalDirection
+        Vec3 impulse = horizontalDirection(mc.player.getLookAngle())
             .scale(horizontalBoost.get() * levelScale)
             .add(0.0, verticalBoost.get() * levelScale, 0.0);
 
-        player.push(impulse.x, impulse.y, impulse.z);
+        mc.player.push(impulse.x, impulse.y, impulse.z);
     }
 
     private static Vec3 horizontalDirection(Vec3 lookDirection) {

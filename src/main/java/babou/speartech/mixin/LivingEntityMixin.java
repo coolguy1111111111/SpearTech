@@ -1,6 +1,5 @@
 package babou.speartech.mixin;
 
-import babou.speartech.modules.LungeBoost;
 import babou.speartech.modules.OneShot;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import net.minecraft.core.Holder;
@@ -11,12 +10,10 @@ import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Contains the two LivingEntity hooks used by Spear Tech:
- * attack-damage modification and the post-piercing Lunge callback.
+ * Attack-damage hook used by One Shot.
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -32,15 +29,5 @@ public abstract class LivingEntityMixin {
         if (oneShot == null) return;
 
         cir.setReturnValue(oneShot.modifyAttackDamage(player, cir.getReturnValueD()));
-    }
-
-    @Inject(method = "postPiercingAttack", at = @At("TAIL"))
-    private void spearTech$applyLungeBoost(CallbackInfo ci) {
-        if (!((Object) this instanceof Player player)) return;
-
-        LungeBoost lungeBoost = Modules.get().get(LungeBoost.class);
-        if (lungeBoost != null) {
-            lungeBoost.apply(player);
-        }
     }
 }
