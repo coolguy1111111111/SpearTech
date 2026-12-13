@@ -1,6 +1,5 @@
 package babou.speartech.modules;
 
-import babou.speartech.util.WorldGuard;
 import meteordevelopment.meteorclient.events.entity.player.DoAttackEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
@@ -103,12 +102,7 @@ public final class SpearSwap extends SpearModule {
 
     @EventHandler
     private void onTick(TickEvent.Post event) {
-        if (!waitingToSwapBack) return;
-
-        if (!WorldGuard.canModifyGameplay()) {
-            restoreOriginalSlot();
-            return;
-        }
+        if (!waitingToSwapBack || mc.player == null) return;
 
         if (swapBackTimer-- > 0) return;
         restoreOriginalSlot();

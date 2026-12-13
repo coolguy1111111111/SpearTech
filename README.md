@@ -6,6 +6,8 @@ The repository is intentionally small and review-friendly: the behavior is split
 
 ## Modules
 
+Spear Swap, Spear Cooldown, Spear Velocity, the range preview and the HUD work in multiplayer. Lunge Boost, Spear Reach and One Shot only work in singleplayer. Only use this where the server allows it.
+
 | Module | Purpose |
 | --- | --- |
 | Spear Swap | Selects an appropriate spear from the hotbar before an attack. |
