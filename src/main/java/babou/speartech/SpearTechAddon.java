@@ -13,7 +13,6 @@ import meteordevelopment.meteorclient.systems.hud.Hud;
 import meteordevelopment.meteorclient.systems.hud.HudGroup;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.utils.render.DisplayItemUtils;
 import net.minecraft.world.item.Items;
 
 /**
@@ -21,7 +20,7 @@ import net.minecraft.world.item.Items;
  */
 public final class SpearTechAddon extends MeteorAddon {
     public static final Category CATEGORY =
-        new Category("Spear Tech", () -> DisplayItemUtils.toStack(Items.DIAMOND_SPEAR));
+        new Category("Spear Tech", Items.DIAMOND_SPEAR.getDefaultInstance());
 
     public static final HudGroup HUD_GROUP = new HudGroup("Spear Tech");
 

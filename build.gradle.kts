@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
+    id("net.fabricmc.fabric-loom-remap") version "1.14-SNAPSHOT"
 }
 
 group = "babou.speartech"
@@ -20,22 +20,23 @@ repositories {
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:26.2")
-    implementation("net.fabricmc:fabric-loader:0.19.3")
-    implementation("meteordevelopment:meteor-client:26.2-SNAPSHOT")
+    minecraft("com.mojang:minecraft:1.21.11")
+    mappings(loom.officialMojangMappings())
+    modImplementation("net.fabricmc:fabric-loader:0.18.2")
+    modImplementation("meteordevelopment:meteor-client:1.21.11-SNAPSHOT")
 }
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
 
 tasks.processResources {
     val values = mapOf(
         "version" to project.version,
-        "minecraft_version" to "~26.2",
-        "jdk_version" to "25"
+        "minecraft_version" to "~1.21.11",
+        "jdk_version" to "21"
     )
 
     inputs.properties(values)
